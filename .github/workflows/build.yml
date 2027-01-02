@@ -82,7 +82,7 @@ jobs:
           gh release create "$v" files/* --draft --target "$GITHUB_SHA" --title "Mizly ${v#v}" --notes "Undo, recent searches, a choice of version, hidden spoilers, when a film ends, it asks if you are still watching, watched downloads can go by themselves, about 50 fixes, and smoother lists. Windows: Mizly-win-x64.exe. Mac: Mizly-mac-arm64.dmg for an Apple chip, Mizly-mac-x64.dmg for an Intel one. They can come a little later than the others. Linux: Mizly-linux-x86_64.AppImage or Mizly-linux-amd64.deb. Windows warns about an unknown app: More info, then Run anyway."
   # GitHub can take very long to start a Mac, so nothing else waits for it. Its files join the version once they are there.
   mac:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
