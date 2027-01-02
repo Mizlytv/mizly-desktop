@@ -72,6 +72,15 @@ try {
     }
     await shot("corner"); await page.evaluate("grow()"); assert.equal(await page.evaluate("document.body.classList.contains('watching') && !mini"), true); await page.evaluate("closePlayer()")
   })
+  if (await page!.evaluate("typeof mayListen !== 'undefined' && mayListen")) await step("a phone is its remote", async () => {   // what a phone does that scanned the code, at this computer's address at home
+    await page.click(".hero .main"); await until("played", () => page.evaluate("video.currentTime > .5 && !video.paused"))
+    const phone = await page.evaluate("tellEars(true).then(() => ears.steer)") as string, stop = new AbortController()
+    assert.match(phone, /^http:\/\/\d+(\.\d+){3}:\d+\/remote\/\w+$/); assert.match(await (await fetch(phone)).text(), /listen\.js/)
+    await fetch(phone + "/phone1/where", {signal: stop.signal}); await until("saw the phone", () => page.evaluate("tellEars().then(() => ears.remotes === 1)"))
+    const said = await fetch(phone + "/phone1/do", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({do: "pause", at: 1})}); assert.ok(said.ok, await said.text())
+    await until("paused", () => page.evaluate("video.paused")); stop.abort()
+    await page.evaluate("endEars(); closePlayer()")
+  })
   const at = new URL(page.url()).origin
   await step("lets nobody else in", async () => assert.equal((await fetch(at + "/api/home")).status, 401))
   await step("keeps the sign-in locked", async () => { for (const f of readdirSync(join(data, "mizly"))) assert.ok(!readFileSync(join(data, "mizly", f)).includes("secret-token"), f) })
