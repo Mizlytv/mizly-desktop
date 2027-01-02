@@ -79,7 +79,7 @@ jobs:
           v=v$(node -p "require('./package.json').version")
           if [ "$(gh release view "$v" --json isDraft -q .isDraft 2>/dev/null)" = false ]; then echo "$v is already out"; exit 0; fi
           gh release list --json tagName,isDraft -q '.[]|select(.isDraft).tagName' | while read -r old; do gh release delete "$old" --yes; done
-          gh release create "$v" files/* --draft --target "$GITHUB_SHA" --title "Mizly ${v#v}" --notes "Undo, recent searches, a choice of version, hidden spoilers, when a film ends, it asks if you are still watching, watched downloads can go by themselves, about 50 fixes, and smoother lists. Windows: Mizly-win-x64.exe. Mac: Mizly-mac-arm64.dmg for an Apple chip, Mizly-mac-x64.dmg for an Intel one. They can come a little later than the others. Linux: Mizly-linux-x86_64.AppImage or Mizly-linux-amd64.deb. Windows warns about an unknown app: More info, then Run anyway."
+          gh release create "$v" files/* --draft --target "$GITHUB_SHA" --title "Mizly ${v#v}" --notes "Your phone as the remote: scan a code in the player. Listen on a phone: the sound of the film in your headphones, in your own language (turn it on under Settings, Video playback). Updates show up under About, and Mizly opens sooner. Windows: Mizly-win-x64.exe. Mac: Mizly-mac-arm64.dmg for an Apple chip, Mizly-mac-x64.dmg for an Intel one. They can come a little later than the others. Linux: Mizly-linux-x86_64.AppImage or Mizly-linux-amd64.deb. Windows warns about an unknown app: More info, then Run anyway."
   # GitHub can take very long to start a Mac, so nothing else waits for it. Its files join the version once they are there.
   mac:
     runs-on: macos-26
