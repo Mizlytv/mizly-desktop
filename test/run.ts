@@ -255,6 +255,7 @@ try {
   })
   if (OWN) await step("someone's own mpv.conf wins, and a mistake in it stops nothing", async () => {
     const conf = join(data, "mpv.conf"), play = async () => {
+      await page.evaluate(() => (window as any).mizlyPlayer.stop()); await page.waitForTimeout(500)   // or the film from before still says where it is
       await page.evaluate(() => { const w = window as any; w.heard = {}; w.mizlyPlayer.set("pause", false); w.mizlyPlayer.load({url: location.origin + "/sdr.mkv", start: 0}) })
       await page.waitForFunction(() => (window as any).heard["time-pos"] > .5); return readFileSync(LOG, "utf8")
     }

@@ -241,7 +241,9 @@ else {
     if (key !== null) startMizly(MIZLY, join(app.getPath("userData"), "mizly"), key, at => { door = at; open(addressOf(at)!) },
       why => { dialog.showErrorBox("Mizly couldn't start", why); app.quit() })
   }).catch(e => { dialog.showErrorBox("Mizly couldn't start", String(e)); app.quit() })
-  app.on("will-quit", () => { discord.close(); mpv?.quit(); stopMizly() })
+  const end = () => { discord.close(); mpv?.quit(); stopMizly() }
+  app.on("will-quit", end)
+  app.on("before-quit", () => setTimeout(() => { end(); app.exit() }, 5000))   // on Linux a window sometimes never says that it's closed, and Mizly stayed open without one
   app.on("window-all-closed", () => { if (!MAC) app.quit() })
   app.on("activate", () => { if (!win) show() })
 }
